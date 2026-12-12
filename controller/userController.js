@@ -48,7 +48,7 @@ const login = async (req, res) => {
         if(!isMatch) return res.render('user/login', {message: "Incorrect Password"})
         
         req.session.user = user.email;
-        res.redirect('/user/home');
+        return res.redirect('/user/home');
 
     }catch(error){
         res.render('user/login', {message: 'Something went wrong..'})
